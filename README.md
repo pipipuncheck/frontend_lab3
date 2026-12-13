@@ -9,8 +9,6 @@ npm install
 npm run dev
 ```
 
-Vite покажет адрес локального сайта, обычно `http://localhost:5173`.
-
 ## Скрипты
 
 ```bash
