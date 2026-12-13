@@ -1,0 +1,44 @@
+import { Link, Outlet } from 'react-router-dom'
+import { useStore } from '../state/useStore'
+
+export function Layout() {
+  const { totals } = useStore()
+
+  return (
+    <div className="site">
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link className="brand" to="/">
+            <span className="brand-name">Полка</span>
+            <span className="brand-note">книжный магазин</span>
+          </Link>
+
+          <nav className="main-nav" aria-label="Основная навигация">
+            <Link className="nav-link" to="/cart">
+              Корзина
+              {totals.count > 0 && (
+                <span className="cart-badge" aria-hidden="true">
+                  {totals.count}
+                </span>
+              )}
+            </Link>
+            <Link className="nav-link" to="/orders">
+              Заказы
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container main-content">
+        <Outlet />
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <span>Полка — книги для внимательного чтения</span>
+          <span>Москва, 2026</span>
+        </div>
+      </footer>
+    </div>
+  )
+}
