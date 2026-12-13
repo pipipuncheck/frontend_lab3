@@ -32,15 +32,18 @@ export interface CartTotals {
   total: number
 }
 
-export interface Customer {
+interface CustomerContact {
   name: string
   email: string
   phone: string
   comment: string
-  deliveryMethod: 'pickup' | 'delivery'
-  city?: string
-  address?: string
 }
+
+export type Customer = CustomerContact &
+  (
+    | { deliveryMethod: 'pickup' }
+    | { deliveryMethod: 'delivery'; city: string; address: string }
+  )
 
 export interface OrderItem {
   productId: string
