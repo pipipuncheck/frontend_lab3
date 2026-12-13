@@ -85,7 +85,9 @@ export function CartPage() {
                       >
                         <span aria-hidden="true">−</span>
                       </button>
-                      <span className="quantity-value">{line.quantity}</span>
+                      <span className="quantity-value" aria-live="polite">
+                        {line.quantity}
+                      </span>
                       <button
                         type="button"
                         aria-label={`Увеличить количество книги «${book.title}»`}

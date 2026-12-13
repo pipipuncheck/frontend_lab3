@@ -6,6 +6,10 @@ export function Layout() {
 
   return (
     <div className="site">
+      <a className="skip-link" href="#main-content">
+        Перейти к содержанию
+      </a>
+
       <header className="site-header">
         <div className="container header-inner">
           <Link className="brand" to="/">
@@ -14,7 +18,15 @@ export function Layout() {
           </Link>
 
           <nav className="main-nav" aria-label="Основная навигация">
-            <Link className="nav-link" to="/cart">
+            <Link
+              className="nav-link"
+              to="/cart"
+              aria-label={
+                totals.count > 0
+                  ? `Корзина, товаров: ${totals.count}`
+                  : 'Корзина'
+              }
+            >
               Корзина
               {totals.count > 0 && (
                 <span className="cart-badge" aria-hidden="true">
@@ -29,7 +41,7 @@ export function Layout() {
         </div>
       </header>
 
-      <main className="container main-content">
+      <main id="main-content" className="container main-content" tabIndex={-1}>
         <Outlet />
       </main>
 
