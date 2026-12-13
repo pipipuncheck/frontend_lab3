@@ -631,9 +631,208 @@ h2 {
   margin-top: 10px;
 }
 
+.back-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.product-cover-column {
+  width: 100%;
+}
+
+.product-cover {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px rgba(52, 38, 23, 0.18);
+}
+
+.product-cover .book-cover {
+  padding: 30px;
+}
+
+.product-cover .book-cover-title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.product-cover.is-dimmed {
+  opacity: 0.72;
+}
+
+.product-info {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.product-title {
+  max-width: 14ch;
+  margin-bottom: 10px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.product-author {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.product-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin: 0 0 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.product-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.product-facts dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.product-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.product-price {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.product-old-price {
+  font-size: 1.1rem;
+}
+
+.product-discount {
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+
+.product-description {
+  max-width: 62ch;
+  margin-bottom: 30px;
+  color: #44443d;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.purchase-panel {
+  max-width: 620px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.stock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stock-status::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  content: "";
+}
+
+.stock-status.in-stock {
+  color: var(--green);
+}
+
+.stock-status.in-stock::before {
+  background: var(--green);
+}
+
+.stock-status.out-of-stock {
+  color: var(--accent);
+}
+
+.stock-status.out-of-stock::before {
+  background: var(--accent);
+}
+
+.purchase-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.quantity-select-field {
+  width: 104px;
+  flex: 0 0 auto;
+}
+
+.quantity-select-field select {
+  min-height: 46px;
+}
+
+.added-message {
+  min-height: 24px;
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.unavailable-panel {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.6);
+}
+
+.unavailable-panel .stock-status {
+  margin-bottom: 8px;
+}
+
+.unavailable-panel p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 900px) {
   .filter-row-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-layout {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 32px;
   }
 
   .stock-filter {
@@ -754,5 +953,36 @@ h2 {
 
   .book-author {
     font-size: 0.82rem;
+  }
+
+  .product-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-cover-column {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .product-cover .book-cover {
+    padding: 22px;
+  }
+
+  .product-title {
+    max-width: none;
+  }
+
+  .product-facts {
+    gap: 16px 24px;
+  }
+
+  .purchase-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantity-select-field {
+    width: 100%;
   }
 }
