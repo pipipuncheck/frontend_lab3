@@ -13,8 +13,13 @@ export function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link className="brand" to="/">
-            <span className="brand-name">Полка</span>
-            <span className="brand-note">книжный магазин</span>
+            <span className="brand-mark" aria-hidden="true">
+              К
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">Корешок</span>
+              <span className="brand-note">книжный магазин</span>
+            </span>
           </Link>
 
           <nav className="main-nav" aria-label="Основная навигация">
@@ -47,7 +52,7 @@ export function Layout() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>Полка — книги для внимательного чтения</span>
+          <span>Корешок — книги для внимательного чтения</span>
           <span>Москва, 2026</span>
         </div>
       </footer>
